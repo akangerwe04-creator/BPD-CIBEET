@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Manajemen Kandidat{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Kandidat</h1>
+    <a href="{% url 'kandidat:kandidat_create' %}" class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">+ Tambah</a>
+</div>
+<div class="bg-white shadow rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+            <tr>
+                <th class="px-4 py-3 text-left">No.</th>
+                <th class="px-4 py-3 text-left">Nama</th>
+                <th class="px-4 py-3 text-left">Kategori</th>
+                <th class="px-4 py-3 text-left">Dusun</th>
+                <th class="px-4 py-3 text-left">Status</th>
+                <th class="px-4 py-3 text-left">Aksi</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for k in kandidat_list %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-bold text-green-700">{{ k.nomor_urut }}</td>
+                <td class="px-4 py-3 font-medium">{{ k.nama }}</td>
+                <td class="px-4 py-3">
+                    <span class="px-2 py-1 rounded text-xs font-semibold
+                        {% if k.kategori == 'WILAYAH' %}bg-green-100 text-green-700{% else %}bg-pink-100 text-pink-700{% endif %}">
+                        {{ k.get_kategori_display }}
+                    </span>
+                </td>
+                <td class="px-4 py-3 text-gray-500">{{ k.dusun|default:"-" }}</td>
+                <td class="px-4 py-3">
+                    {% if k.aktif %}<span class="text-green-600">Aktif</span>{% else %}<span class="text-red-500">Nonaktif</span>{% endif %}
+                </td>
+                <td class="px-4 py-3 space-x-2">
+                    <a href="{% url 'kandidat:kandidat_update' k.pk %}" class="text-blue-600 hover:underline">Edit</a>
+                    <a href="{% url 'kandidat:kandidat_delete' k.pk %}" class="text-red-500 hover:underline">Hapus</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="px-4 py-6 text-center text-gray-400">Belum ada kandidat.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

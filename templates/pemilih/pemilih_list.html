@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Data Pemilih{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Data Pemilih (DPS/DPT)</h1>
+    <a href="{% url 'pemilih:pemilih_import' %}" class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">Import Excel/CSV</a>
+</div>
+
+<form method="get" class="mb-4 flex gap-3 items-center">
+    <select name="tps" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+        <option value="">Semua TPS</option>
+        {% for t in tps_list %}
+        <option value="{{ t.pk }}" {% if tps_filter == t.pk|stringformat:"s" %}selected{% endif %}>TPS {{ t.nomor }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="bg-gray-100 border border-gray-300 px-4 py-2 rounded-lg text-sm hover:bg-gray-200">Filter</button>
+</form>
+
+<div class="bg-white shadow rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+            <tr>
+                <th class="px-4 py-3 text-left">NIK</th>
+                <th class="px-4 py-3 text-left">Nama</th>
+                <th class="px-4 py-3 text-left">TPS</th>
+                <th class="px-4 py-3 text-center">Hak Wilayah</th>
+                <th class="px-4 py-3 text-center">Hak Perempuan</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for p in pemilih_list %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-mono text-xs">{{ p.nik }}</td>
+                <td class="px-4 py-3">{{ p.nama }}</td>
+                <td class="px-4 py-3 text-gray-500">{{ p.tps }}</td>
+                <td class="px-4 py-3 text-center">{% if p.hak_pilih_wilayah %}✅{% else %}—{% endif %}</td>
+                <td class="px-4 py-3 text-center">{% if p.hak_pilih_perempuan %}✅{% else %}—{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="px-4 py-6 text-center text-gray-400">Belum ada data pemilih.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
