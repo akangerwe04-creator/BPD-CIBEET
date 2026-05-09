@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Manajemen TPS{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">TPS</h1>
+    <a href="{% url 'wilayah:tps_create' %}" class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800">+ Tambah</a>
+</div>
+<div class="bg-white shadow rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+            <tr>
+                <th class="px-4 py-3 text-left">Nomor TPS</th>
+                <th class="px-4 py-3 text-left">Dusun</th>
+                <th class="px-4 py-3 text-right">DPT Wilayah</th>
+                <th class="px-4 py-3 text-right">DPT Perempuan</th>
+                <th class="px-4 py-3 text-left">Aksi</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for t in tps_list %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-3 font-medium">TPS {{ t.nomor }}</td>
+                <td class="px-4 py-3 text-gray-500">{{ t.dusun }}</td>
+                <td class="px-4 py-3 text-right">{{ t.dpt_wilayah }}</td>
+                <td class="px-4 py-3 text-right">{{ t.dpt_perempuan }}</td>
+                <td class="px-4 py-3 space-x-2">
+                    <a href="{% url 'wilayah:tps_update' t.pk %}" class="text-blue-600 hover:underline">Edit</a>
+                    <a href="{% url 'wilayah:tps_delete' t.pk %}" class="text-red-500 hover:underline">Hapus</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="px-4 py-6 text-center text-gray-400">Belum ada TPS.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

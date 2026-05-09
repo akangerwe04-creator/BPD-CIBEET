@@ -1,0 +1,7 @@
+from django.apps import AppConfig
+
+
+class KandidatConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'apps.kandidat'
+    verbose_name = 'Kandidat'

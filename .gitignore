@@ -34,3 +34,8 @@ ENV/
 # OS
 .DS_Store
 Thumbs.db
+
+# Archives (source code should never be zipped)
+*.zip
+*.tar.gz
+*.rar

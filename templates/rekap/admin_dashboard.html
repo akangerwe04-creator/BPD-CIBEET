@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Admin — Quick Count{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Quick Count</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <!-- Keterwakilan Wilayah -->
+    <div class="bg-white shadow rounded-xl p-6">
+        <h2 class="text-lg font-semibold text-green-700 mb-4">🏘️ Keterwakilan Wilayah</h2>
+        <table class="w-full text-sm">
+            <thead class="text-gray-500 text-xs uppercase">
+                <tr>
+                    <th class="text-left py-2">No.</th>
+                    <th class="text-left py-2">Nama</th>
+                    <th class="text-right py-2">Suara</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for k in kandidat_wilayah %}
+                <tr>
+                    <td class="py-2 font-bold text-green-700">{{ k.nomor_urut }}</td>
+                    <td class="py-2">{{ k.nama }}</td>
+                    <td class="py-2 text-right font-semibold">{{ wilayah_totals|default_if_none:0 }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="py-4 text-center text-gray-400">Belum ada kandidat.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Keterwakilan Perempuan -->
+    <div class="bg-white shadow rounded-xl p-6">
+        <h2 class="text-lg font-semibold text-pink-600 mb-4">👩 Keterwakilan Perempuan</h2>
+        <table class="w-full text-sm">
+            <thead class="text-gray-500 text-xs uppercase">
+                <tr>
+                    <th class="text-left py-2">No.</th>
+                    <th class="text-left py-2">Nama</th>
+                    <th class="text-right py-2">Suara</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for k in kandidat_perempuan %}
+                <tr>
+                    <td class="py-2 font-bold text-pink-600">{{ k.nomor_urut }}</td>
+                    <td class="py-2">{{ k.nama }}</td>
+                    <td class="py-2 text-right font-semibold">{{ perempuan_totals|default_if_none:0 }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="py-4 text-center text-gray-400">Belum ada kandidat.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Status TPS -->
+<div class="bg-white shadow rounded-xl p-6">
+    <h2 class="text-lg font-semibold text-gray-700 mb-4">📊 Status Rekap per TPS</h2>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+                <tr>
+                    <th class="px-4 py-3 text-left">TPS</th>
+                    <th class="px-4 py-3 text-left">Dusun</th>
+                    <th class="px-4 py-3 text-center">Wilayah</th>
+                    <th class="px-4 py-3 text-center">Perempuan</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for tps in tps_list %}
+                {% with rekap_w=rekap_list|dictsort:"tps.nomor" %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 font-medium">TPS {{ tps.nomor }}</td>
+                    <td class="px-4 py-3 text-gray-500">{{ tps.dusun }}</td>
+                    <td class="px-4 py-3 text-center">
+                        {% for r in rekap_list %}{% if r.tps.pk == tps.pk and r.kategori == 'WILAYAH' %}
+                        <span class="px-2 py-1 rounded text-xs font-semibold
+                            {% if r.status == 'LOCKED' %}bg-green-100 text-green-700
+                            {% elif r.status == 'SUBMITTED' %}bg-blue-100 text-blue-700
+                            {% else %}bg-gray-100 text-gray-500{% endif %}">
+                            {{ r.get_status_display }}
+                        </span>
+                        {% endif %}{% endfor %}
+                    </td>
+                    <td class="px-4 py-3 text-center">
+                        {% for r in rekap_list %}{% if r.tps.pk == tps.pk and r.kategori == 'PEREMPUAN' %}
+                        <span class="px-2 py-1 rounded text-xs font-semibold
+                            {% if r.status == 'LOCKED' %}bg-green-100 text-green-700
+                            {% elif r.status == 'SUBMITTED' %}bg-blue-100 text-blue-700
+                            {% else %}bg-gray-100 text-gray-500{% endif %}">
+                            {{ r.get_status_display }}
+                        </span>
+                        {% endif %}{% endfor %}
+                    </td>
+                </tr>
+                {% endwith %}
+                {% empty %}
+                <tr><td colspan="4" class="px-4 py-6 text-center text-gray-400">Belum ada TPS.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
